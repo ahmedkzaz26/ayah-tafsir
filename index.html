@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آية وتفسير</title>
+<meta name="description" content="آية من القرآن الكريم مع تفسيرها من 49 كتاب تفسير.">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="تفسير القرآن">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#14532d; --green2:#1b5e20; --green-soft:#eaf4ec;
+  --gold:#ad8a2a; --gold-soft:#f7efda;
+  --ink:#212121; --muted:#616161; --line:#e0e0e0;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#fff; color:var(--ink);
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.7; padding-bottom:env(safe-area-inset-bottom);
+}
+header.topbar{
+  background:var(--green); color:#fff; padding:14px 16px 10px;
+  position:sticky; top:0; z-index:20; box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+header.topbar h1{margin:0; font-size:20px; font-weight:700; display:flex; align-items:center; gap:10px}
+header.topbar h1 .mark{
+  width:34px; height:34px; border-radius:9px; background:var(--gold);
+  color:#fff; display:inline-flex; align-items:center; justify-content:center;
+  font-size:20px; font-weight:700; flex:0 0 auto;
+}
+nav.tabs{display:flex; gap:6px; margin-top:10px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  flex:1 0 auto; border:1px solid rgba(255,255,255,.35); background:transparent; color:#fff;
+  border-radius:999px; padding:6px 14px; font-family:inherit; font-size:14px; cursor:pointer;
+}
+nav.tabs button.active{background:#fff; color:var(--green); font-weight:700; border-color:#fff}
+main{max-width:760px; margin:0 auto; padding:16px 14px 40px}
+.view{display:none}
+.view.active{display:block}
+h2.surah-title{margin:4px 0 2px; font-size:24px; color:var(--green); text-align:center}
+.ayah-meta{text-align:center; color:var(--muted); font-size:14px; margin-bottom:10px}
+.now-chip{
+  display:none; margin:0 auto 10px; width:fit-content; background:var(--gold-soft);
+  color:#7a5c10; border:1px solid var(--gold); border-radius:999px; padding:4px 14px;
+  font-size:13px; cursor:pointer;
+}
+.now-chip.show{display:block}
+.ayah-card{
+  background:var(--green-soft); border:1px solid #cfe3d3; border-radius:var(--radius);
+  padding:20px 18px; margin:10px 0 14px;
+}
+.ayah-text{
+  font-family:"Amiri Quran","Scheherazade New",serif;
+  font-size:29px; line-height:2.15; text-align:center; margin:0; color:#1b3a24;
+}
+.jump-row{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
+.jump-row select,.jump-row input{
+  flex:1 1 140px; padding:10px; border:1px solid var(--line); border-radius:10px;
+  font-family:inherit; font-size:15px; background:#fff; min-width:0;
+}
+.jump-row input{flex:0 1 90px; text-align:center}
+label.field-label{display:block; font-size:14px; color:var(--muted); margin:14px 0 6px}
+select.tafsir-select{
+  width:100%; padding:11px; border:1.5px solid var(--green); border-radius:10px;
+  font-family:inherit; font-size:16px; background:#fff; color:var(--green); font-weight:600;
+}
+.tafsir-box{
+  border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-top:10px;
+  background:#fff;
+}
+.tafsir-box h3{margin:0 0 8px; font-size:17px; color:var(--green); border-bottom:2px solid var(--gold-soft); padding-bottom:6px}
+.tafsir-body{white-space:pre-wrap; font-size:17px; line-height:2; color:#333; word-wrap:break-word}
+.tafsir-body:empty::after{content:""}
+.empty-note{color:var(--muted); font-size:15px}
+.btn-row{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+.btn{
+  flex:1 1 100px; border:none; border-radius:10px; padding:11px 8px; cursor:pointer;
+  font-family:inherit; font-size:15px; font-weight:600; background:var(--green); color:#fff;
+}
+.btn.gold{background:var(--gold)}
+.btn.ghost{background:#fff; color:var(--green); border:1.5px solid var(--green)}
+.btn:disabled{opacity:.45; cursor:default}
+.btn.small{flex:0 0 auto; padding:7px 14px; font-size:14px}
+.loading{text-align:center; color:var(--muted); padding:22px 0; font-size:15px}
+.spinner{
+  width:26px; height:26px; border:3px solid var(--green-soft); border-top-color:var(--green);
+  border-radius:50%; margin:0 auto 8px; animation:spin 0.9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-box{
+  background:#fdecea; border:1px solid #f5c6c0; color:#8c2f26; border-radius:10px;
+  padding:12px 14px; font-size:14.5px; margin:12px 0;
+}
+.list-item{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:right;
+  background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 14px;
+  margin-bottom:8px; font-family:inherit; font-size:16px; cursor:pointer; color:var(--ink);
+}
+.list-item:hover{border-color:var(--green)}
+[dir="ltr"] .list-item{text-align:left}
+.tafsir-body{unicode-bidi:plaintext}
+.list-item .num{
+  background:var(--green); color:#fff; border-radius:8px; min-width:38px; height:38px;
+  display:inline-flex; align-items:center; justify-content:center; font-weight:700; flex:0 0 auto;
+}
+.list-item .sub{color:var(--muted); font-size:13px}
+.list-item .grow{flex:1}
+.list-item .del{
+  background:#fdecea; color:#8c2f26; border:none; border-radius:8px; padding:6px 10px;
+  font-family:inherit; cursor:pointer; font-size:13px; flex:0 0 auto;
+}
+.search-row{display:flex; gap:8px}
+.search-row input{
+  flex:1; padding:11px; border:1px solid var(--line); border-radius:10px;
+  font-family:inherit; font-size:16px; min-width:0;
+}
+.result-ayah{font-family:"Amiri Quran",serif; font-size:19px; line-height:1.9; color:#1b3a24}
+.checks{display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; margin:10px 0}
+.checks label{
+  display:flex; gap:8px; align-items:flex-start; font-size:14.5px; background:#fafafa;
+  border:1px solid var(--line); border-radius:10px; padding:8px 10px; cursor:pointer;
+}
+.checks input{margin-top:5px; accent-color:var(--green)}
+.note-box{
+  background:var(--gold-soft); border:1px solid var(--gold); border-radius:10px;
+  padding:12px 14px; font-size:14.5px; margin:14px 0; color:#5d4708;
+}
+.settings-card{border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:14px}
+.settings-card h3{margin:0 0 6px; color:var(--green); font-size:17px}
+.settings-card select{
+  width:100%; padding:10px; border:1px solid var(--line); border-radius:10px;
+  font-family:inherit; font-size:15px; background:#fff;
+}
+dialog#shareDialog{
+  border:none; border-radius:16px; padding:18px; max-width:min(94vw,520px); width:100%;
+}
+dialog#shareDialog::backdrop{background:rgba(0,0,0,.55)}
+dialog#shareDialog img{width:100%; height:auto; border-radius:10px; border:1px solid var(--line)}
+footer{max-width:760px; margin:0 auto; padding:0 14px 26px; color:var(--muted); font-size:13px; text-align:center}
+@media (max-width:520px){ .ayah-text{font-size:25px} .checks{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1><span class="mark">ق</span> آية وتفسير</h1>
+  <nav class="tabs" id="tabs">
+    <button data-view="ayah" class="active">الآية والتفسير</button>
+    <button data-view="surahs">السور</button>
+    <button data-view="search">البحث</button>
+    <button data-view="compare">المقارنة</button>
+    <button data-view="bookmarks">المحفوظة</button>
+    <button data-view="settings">الإعدادات</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== Ayah view ===== -->
+  <section class="view active" id="view-ayah">
+    <h2 class="surah-title" id="surahTitle">سورة الفاتحة</h2>
+    <div class="ayah-meta" id="ayahMeta">الآية 1</div>
+    <button class="now-chip" id="nowChip">⟲ العودة إلى «آية الآن»</button>
+
+    <div class="jump-row">
+      <select id="jumpSurah" aria-label="اختيار السورة"></select>
+      <input id="jumpAyah" type="number" min="1" value="1" aria-label="رقم الآية">
+      <button class="btn small" id="jumpBtn">اذهب</button>
+    </div>
+
+    <div class="ayah-card"><p class="ayah-text" id="ayahText"></p></div>
+
+    <div class="tafsir-box" id="translationBox" style="display:none">
+      <h3 id="translationName"></h3>
+      <div id="translationArea"></div>
+    </div>
+
+    <label class="field-label" for="tafsirSelect">التفسير</label>
+    <select class="tafsir-select" id="tafsirSelect"></select>
+
+    <div class="tafsir-box">
+      <h3 id="tafsirName"></h3>
+      <div id="tafsirArea"><div class="loading"><div class="spinner"></div>جارٍ تحميل التفسير…</div></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost" id="bookmarkBtn">☆ حفظ الآية</button>
+      <button class="btn ghost" id="shareBtn">مشاركة كصورة</button>
+      <button class="btn ghost" id="compareBtn">مقارنة التفاسير</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="prevBtn">السابق</button>
+      <button class="btn gold" id="randomBtn">آية عشوائية</button>
+      <button class="btn" id="nextBtn">التالي</button>
+    </div>
+    <div id="ayahError"></div>
+  </section>
+
+  <!-- ===== Surahs view ===== -->
+  <section class="view" id="view-surahs">
+    <div class="search-row" style="margin-bottom:12px">
+      <input id="surahFilter" type="search" placeholder="ابحث باسم السورة…">
+    </div>
+    <div id="surahList"></div>
+  </section>
+
+  <!-- ===== Search view ===== -->
+  <section class="view" id="view-search">
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="ابحث في نص القرآن الكريم…">
+      <button class="btn small" id="searchBtn">بحث</button>
+    </div>
+    <div id="searchStatus" class="loading" style="display:none"><div class="spinner"></div><span id="searchingText">جارٍ البحث…</span></div>
+    <div id="searchResults" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ===== Compare view ===== -->
+  <section class="view" id="view-compare">
+    <h2 class="surah-title" id="cmpSurahTitle"></h2>
+    <div class="ayah-meta" id="cmpAyahMeta"></div>
+    <div class="ayah-card"><p class="ayah-text" id="cmpAyahText"></p></div>
+    <label class="field-label" id="cmpPickLabel">اختر التفاسير للمقارنة (تُحفظ اختياراتك)</label>
+    <div class="checks" id="cmpChecks"></div>
+    <div id="cmpSections"></div>
+  </section>
+
+  <!-- ===== Bookmarks view ===== -->
+  <section class="view" id="view-bookmarks">
+    <div id="bookmarkList"></div>
+  </section>
+
+  <!-- ===== Settings view ===== -->
+  <section class="view" id="view-settings">
+    <div class="settings-card">
+      <h3 id="setTafsirTitle">التفسير الافتراضي</h3>
+      <select id="setTafsir"></select>
+    </div>
+
+    <div class="settings-card">
+      <h3 id="setLangTitle">لغة التطبيق</h3>
+      <select id="setLang"></select>
+    </div>
+
+    <div class="settings-card">
+      <h3 id="schedTitle">جدول «آية الآن»</h3>
+      <p id="schedDesc" style="margin:6px 0; font-size:14.5px; color:var(--muted)">
+        اختر الفترة الزمنية، وسيعرض التطبيق عند فتحه الآية المستحقة في الوقت الحالي
+        (آيات متتابعة من المصحف بحسب الجدول).
+      </p>
+      <label class="field-label" for="setInterval" id="intervalLabel">كل قد إيه آية جديدة؟</label>
+      <select id="setInterval">
+        <option value="1">كل دقيقة</option>
+        <option value="5">كل 5 دقائق</option>
+        <option value="10">كل 10 دقائق</option>
+        <option value="15">كل 15 دقيقة</option>
+        <option value="30">كل 30 دقيقة</option>
+        <option value="60">كل ساعة</option>
+        <option value="120">كل ساعتين</option>
+        <option value="180">كل 3 ساعات</option>
+        <option value="360">كل 6 ساعات</option>
+        <option value="720">كل 12 ساعة</option>
+        <option value="1440">كل 24 ساعة (يوميًا)</option>
+      </select>
+      <div id="scheduleInfo" style="margin-top:10px; font-size:14.5px"></div>
+      <div class="btn-row">
+        <button class="btn" id="anchorHereBtn">ابدأ الجدول من الآية المعروضة الآن</button>
+      </div>
+      <div class="note-box" id="noteBox">
+        <strong>تنبيه عن الإشعارات:</strong>
+        متصفحات آيفون (Safari) لا تسمح لتطبيقات الويب بإرسال إشعارات مجدولة محليًا،
+        لذلك لا تستطيع هذه النسخة إرسال إشعار في الموعد بنفسها؛ بدلًا من ذلك تعرض لك
+        «آية الآن» المحسوبة من جدولك فور فتح التطبيق. إن أردت إشعارات مجدولة فعلية،
+        استخدم نسخة أندرويد من التطبيق.
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <h3 id="dataTitle">البيانات المحفوظة على الجهاز</h3>
+      <p id="dataDesc" style="margin:6px 0; font-size:14.5px; color:var(--muted)">
+        تُحفظ السور والتفاسير التي تفتحها على جهازك تلقائيًا، لتعمل لاحقًا دون اتصال بالإنترنت.
+      </p>
+      <div class="btn-row">
+        <button class="btn ghost" id="clearDataBtn">مسح البيانات المحفوظة</button>
+      </div>
+      <div id="clearDataMsg" style="margin-top:8px; font-size:14px"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="shareDialog">
+  <h3 id="shareTitle" style="margin:0 0 10px; color:var(--green)">صورة المشاركة</h3>
+  <img id="shareImg" alt="صورة الآية والتفسير">
+  <div class="btn-row">
+    <button class="btn" id="shareDoBtn">مشاركة</button>
+    <button class="btn gold" id="shareDlBtn">تحميل الصورة</button>
+    <button class="btn ghost" id="shareCloseBtn">إغلاق</button>
+  </div>
+  <p id="shareNote" style="font-size:13px; color:var(--muted); margin:10px 0 0">
+    على آيفون: يمكنك أيضًا الضغط مطولًا على الصورة لحفظها في الصور.
+  </p>
+</dialog>
+
+<footer id="footerText">
+  آية وتفسير — نص القرآن من Tanzil (عبر quran-api)، ونصوص التفاسير من مشروع tafsir_api المفتوح.
+</footer>
+
+<script>
+"use strict";
+/* ================= Data constants ================= */
+const QURAN_URL = "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranuthmanihaf.json";
+const TAFSIR_BASE = "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/";
+const CATALOG = [{"slug": "ar-tafsir-muyassar", "name": "التفسير الميسر"}, {"slug": "ar-tafsir-as-saadi", "name": "تفسير السعدي (تيسير الكريم الرحمن)"}, {"slug": "ar-tafsir-ibn-kathir", "name": "تفسير ابن كثير"}, {"slug": "ar-tafsir-al-baghawi", "name": "تفسير البغوي (معالم التنزيل)"}, {"slug": "ar-tafsir-al-tabari", "name": "تفسير الطبري (جامع البيان)"}, {"slug": "ar-tafseer-al-qurtubi", "name": "تفسير القرطبي (الجامع لأحكام القرآن)"}, {"slug": "ar-tafsir-al-wasit", "name": "التفسير الوسيط (محمد سيد طنطاوي)"}, {"slug": "ar-tafseer-tahrir-al-tanwir", "name": "التحرير والتنوير (ابن عاشور)"}, {"slug": "ar-tafsir-al-jalalayn", "name": "تفسير الجلالين"}, {"slug": "ar-tafsir-al-mukhtasar", "name": "التفسير المختصر"}, {"slug": "ar-tafseer-tanwir-al-miqbas", "name": "تنوير المقباس (من تفسير ابن عباس)"}, {"slug": "adwa-al-bayan", "name": "أضواء البيان (الشنقيطي)"}, {"slug": "abu-bakr-jabir-al-jazairi", "name": "أيسر التفاسير (أبو بكر الجزائري)"}, {"slug": "tafsir-abi-al-su-ood", "name": "إرشاد العقل السليم (أبو السعود)"}, {"slug": "alrab-al-quran-li-da-as", "name": "إعراب القرآن الكريم (دعاس)"}, {"slug": "i-rab-al-quran-li-al-darwish", "name": "إعراب القرآن وبيانه (محيي الدين الدرويش)"}, {"slug": "al-i-rab-al-muyassar", "name": "الإعراب الميسر"}, {"slug": "tafsir-ibn-juzay", "name": "التسهيل لعلوم التنزيل (ابن جزي)"}, {"slug": "al-basit", "name": "التفسير البسيط (الواحدي)"}, {"slug": "ar-tafsir-al-jami-al-wajiz", "name": "الجامع الوجيز"}, {"slug": "al-jadwal-fi-i-rab-al-quran", "name": "الجدول في إعراب القرآن"}, {"slug": "ar-tafsir-al-tha-alibi", "name": "الجواهر الحسان (الثعالبي)"}, {"slug": "al-dur-al-masun-lil-samin-al-halabi", "name": "الدر المصون (السمين الحلبي)"}, {"slug": "al-durr-al-manthur", "name": "الدر المنثور (السيوطي)"}, {"slug": "al-kashshaf-al-zamakhshari", "name": "الكشاف (الزمخشري)"}, {"slug": "al-muharrar-al-wajiz-ibn-atiyyah", "name": "المحرر الوجيز (ابن عطية)"}, {"slug": "al-muyassar-fi-al-gharib", "name": "الميسر في غريب القرآن"}, {"slug": "al-nashr-li-ibn-al-jazari", "name": "النشر في القراءات العشر (ابن الجزري)"}, {"slug": "tafsir-al-mawardi", "name": "النكت والعيون (الماوردي)"}, {"slug": "tafsir-makhi", "name": "الهداية إلى بلوغ النهاية (مكي بن أبي طالب)"}, {"slug": "al-wajiz-wahidi", "name": "الوجيز (الواحدي)"}, {"slug": "tafsir-al-samarqandi", "name": "بحر العلوم (السمرقندي)"}, {"slug": "tafsir-ibn-al-qayyim", "name": "بدائع التفسير (ابن القيم)"}, {"slug": "tahlil-kalimat-al-qur-an", "name": "تحليل كلمات القرآن"}, {"slug": "tadabbur-wa-amal", "name": "تدبر وعمل"}, {"slug": "tafsir-ibn-abi-hatim", "name": "تفسير ابن أبي حاتم"}, {"slug": "tafsir-ibn-abi-zamanin", "name": "تفسير ابن أبي زمنين"}, {"slug": "tafsir-al-baydawi", "name": "تفسير البيضاوي (أنوار التنزيل)"}, {"slug": "ar-tafsir-al-tha-alibi-527", "name": "تفسير الثعالبي (نسخة أخرى)"}, {"slug": "ar-tafseer-al-saddi", "name": "تفسير السعدي (نسخة عربية)"}, {"slug": "tafsir-al-sam-ani", "name": "تفسير السمعاني"}, {"slug": "tafsir-al-nasafi", "name": "تفسير النسفي (مدارك التنزيل)"}, {"slug": "jamia-al-bayan-aliji", "name": "جامع البيان (الإيجي)"}, {"slug": "tafsir-ibn-al-jawzi", "name": "زاد المسير (ابن الجوزي)"}, {"slug": "fath-al-bayan-li-al-qanuji", "name": "فتح البيان (صديق حسن خان)"}, {"slug": "mahasin-al-ta-wil-al-qasimi", "name": "محاسن التأويل (القاسمي)"}, {"slug": "mawsoo-at-al-tafsir-al-ma-thoor", "name": "موسوعة التفسير المأثور"}, {"slug": "al-qira-at-al-mawsoo-ah-al-qur-aniyyah", "name": "موسوعة القراءات القرآنية"}, {"slug": "nazam-al-durar-al-biqa-i", "name": "نظم الدرر (البقاعي)"}];
+const SURAHS = [{"name": "الفاتحة", "count": 7}, {"name": "البقرة", "count": 286}, {"name": "آل عمران", "count": 200}, {"name": "النساء", "count": 176}, {"name": "المائدة", "count": 120}, {"name": "الأنعام", "count": 165}, {"name": "الأعراف", "count": 206}, {"name": "الأنفال", "count": 75}, {"name": "التوبة", "count": 129}, {"name": "يونس", "count": 109}, {"name": "هود", "count": 123}, {"name": "يوسف", "count": 111}, {"name": "الرعد", "count": 43}, {"name": "إبراهيم", "count": 52}, {"name": "الحجر", "count": 99}, {"name": "النحل", "count": 128}, {"name": "الإسراء", "count": 111}, {"name": "الكهف", "count": 110}, {"name": "مريم", "count": 98}, {"name": "طه", "count": 135}, {"name": "الأنبياء", "count": 112}, {"name": "الحج", "count": 78}, {"name": "المؤمنون", "count": 118}, {"name": "النور", "count": 64}, {"name": "الفرقان", "count": 77}, {"name": "الشعراء", "count": 227}, {"name": "النمل", "count": 93}, {"name": "القصص", "count": 88}, {"name": "العنكبوت", "count": 69}, {"name": "الروم", "count": 60}, {"name": "لقمان", "count": 34}, {"name": "السجدة", "count": 30}, {"name": "الأحزاب", "count": 73}, {"name": "سبأ", "count": 54}, {"name": "فاطر", "count": 45}, {"name": "يس", "count": 83}, {"name": "الصافات", "count": 182}, {"name": "ص", "count": 88}, {"name": "الزمر", "count": 75}, {"name": "غافر", "count": 85}, {"name": "فصلت", "count": 54}, {"name": "الشورى", "count": 53}, {"name": "الزخرف", "count": 89}, {"name": "الدخان", "count": 59}, {"name": "الجاثية", "count": 37}, {"name": "الأحقاف", "count": 35}, {"name": "محمد", "count": 38}, {"name": "الفتح", "count": 29}, {"name": "الحجرات", "count": 18}, {"name": "ق", "count": 45}, {"name": "الذاريات", "count": 60}, {"name": "الطور", "count": 49}, {"name": "النجم", "count": 62}, {"name": "القمر", "count": 55}, {"name": "الرحمن", "count": 78}, {"name": "الواقعة", "count": 96}, {"name": "الحديد", "count": 29}, {"name": "المجادلة", "count": 22}, {"name": "الحشر", "count": 24}, {"name": "الممتحنة", "count": 13}, {"name": "الصف", "count": 14}, {"name": "الجمعة", "count": 11}, {"name": "المنافقون", "count": 11}, {"name": "التغابن", "count": 18}, {"name": "الطلاق", "count": 12}, {"name": "التحريم", "count": 12}, {"name": "الملك", "count": 30}, {"name": "القلم", "count": 52}, {"name": "الحاقة", "count": 52}, {"name": "المعارج", "count": 44}, {"name": "نوح", "count": 28}, {"name": "الجن", "count": 28}, {"name": "المزمل", "count": 20}, {"name": "المدثر", "count": 56}, {"name": "القيامة", "count": 40}, {"name": "الإنسان", "count": 31}, {"name": "المرسلات", "count": 50}, {"name": "النبأ", "count": 40}, {"name": "النازعات", "count": 46}, {"name": "عبس", "count": 42}, {"name": "التكوير", "count": 29}, {"name": "الانفطار", "count": 19}, {"name": "المطففين", "count": 36}, {"name": "الانشقاق", "count": 25}, {"name": "البروج", "count": 22}, {"name": "الطارق", "count": 17}, {"name": "الأعلى", "count": 19}, {"name": "الغاشية", "count": 26}, {"name": "الفجر", "count": 30}, {"name": "البلد", "count": 20}, {"name": "الشمس", "count": 15}, {"name": "الليل", "count": 21}, {"name": "الضحى", "count": 11}, {"name": "الشرح", "count": 8}, {"name": "التين", "count": 8}, {"name": "العلق", "count": 19}, {"name": "القدر", "count": 5}, {"name": "البينة", "count": 8}, {"name": "الزلزلة", "count": 8}, {"name": "العاديات", "count": 11}, {"name": "القارعة", "count": 11}, {"name": "التكاثر", "count": 8}, {"name": "العصر", "count": 3}, {"name": "الهمزة", "count": 9}, {"name": "الفيل", "count": 5}, {"name": "قريش", "count": 4}, {"name": "الماعون", "count": 7}, {"name": "الكوثر", "count": 3}, {"name": "الكافرون", "count": 6}, {"name": "النصر", "count": 3}, {"name": "المسد", "count": 5}, {"name": "الإخلاص", "count": 4}, {"name": "الفلق", "count": 5}, {"name": "الناس", "count": 6}]; // [{name, count} x114]
+const TOTAL = SURAHS.reduce((a, s) => a + s.count, 0); // 6236
+const CUM = []; { let acc = 0; for (const s of SURAHS) { CUM.push(acc); acc += s.count; } }
+
+/* ================= State ================= */
+const LS_KEY = "tafsirWebState.v1";
+const DEF = {
+  slug: "ar-tafsir-muyassar",
+  compare: ["ar-tafsir-muyassar", "ar-tafsir-as-saadi", "ar-tafsir-ibn-kathir"],
+  bookmarks: [],
+  intervalMinutes: 360,
+  anchorIndex: 0,
+  anchorTime: Date.now(),
+  last: { s: 1, a: 1 },
+  lang: "ar"
+};
+let state;
+try { state = Object.assign({}, DEF, JSON.parse(localStorage.getItem(LS_KEY) || "{}")); }
+catch (e) { state = Object.assign({}, DEF); }
+if (!CATALOG.some(t => t.slug === state.slug)) state.slug = DEF.slug;
+state.compare = (state.compare || []).filter(s => CATALOG.some(t => t.slug === s));
+if (!state.compare.length) state.compare = DEF.compare.slice();
+if (state.intervalMinutes == null) { state.intervalMinutes = (state.intervalHours || 6) * 60; }
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* ================= Helpers ================= */
+const $ = (id) => document.getElementById(id);
+function globalIndex(s, a) { return CUM[s - 1] + (a - 1); }
+function locate(idx) {
+  idx = ((idx % TOTAL) + TOTAL) % TOTAL;
+  let lo = 0, hi = CUM.length - 1, s = 0;
+  while (lo <= hi) { const mid = (lo + hi) >> 1; if (CUM[mid] <= idx) { s = mid; lo = mid + 1; } else { hi = mid - 1; } }
+  return { s: s + 1, a: idx - CUM[s] + 1 };
+}
+function tafsirName(slug) { const t = CATALOG.find(t => t.slug === slug); return t ? t.name : slug; }
+function scheduledIndex() {
+  const stepMs = state.intervalMinutes * 60 * 1000;
+  const steps = Math.floor((Date.now() - state.anchorTime) / stepMs);
+  return ((state.anchorIndex + steps) % TOTAL + TOTAL) % TOTAL;
+}
+function normalizeArabic(str) {
+  if (!str) return "";
+  let out = "";
+  for (const ch of str) {
+    const c = ch.codePointAt(0);
+    if ((c >= 0x064B && c <= 0x0652) || c === 0x0670 || c === 0x0640 ||
+        (c >= 0x0653 && c <= 0x0655) || c === 0x06D6 || c === 0x06DC ||
+        (c >= 0x06DF && c <= 0x06E8) || (c >= 0x06EA && c <= 0x06ED)) continue;
+    let m = ch;
+    if ("آأإٱ".includes(m)) m = "ا";
+    else if (m === "ى" || m === "ئ") m = "ي";
+    else if (m === "ة") m = "ه";
+    else if (m === "ؤ") m = "و";
+    out += m;
+  }
+  return out;
+}
+
+/* Cache-API-aware fetch (works with or without the service worker). */
+async function cachedFetchJSON(url) {
+  try {
+    if ("caches" in window) {
+      const cache = await caches.open("tafsir-data-v1");
+      const hit = await cache.match(url);
+      if (hit) return hit.json();
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      cache.put(url, res.clone());
+      return res.json();
+    }
+  } catch (e) { /* fall through to plain fetch */ }
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+
+/* ================= Quran data ================= */
+let quran = null; // [surahIdx][ayahIdx] = text
+let quranLoading = null;
+async function loadQuran() {
+  if (quran) return quran;
+  if (quranLoading) return quranLoading;
+  quranLoading = (async () => {
+    const data = await cachedFetchJSON(QURAN_URL);
+    const arr = new Array(114);
+    for (let i = 0; i < 114; i++) arr[i] = new Array(SURAHS[i].count).fill("");
+    for (const v of data.quran) {
+      if (v.chapter >= 1 && v.chapter <= 114 && v.verse >= 1 && v.verse <= SURAHS[v.chapter - 1].count) {
+        arr[v.chapter - 1][v.verse - 1] = v.text;
+      }
+    }
+    quran = arr;
+    return quran;
+  })();
+  return quranLoading;
+}
+function ayahText(s, a) { return quran ? (quran[s - 1][a - 1] || "") : ""; }
+
+/* ================= Tafsir data ================= */
+const tafsirMem = new Map();
+async function loadTafsirSurah(slug, s) {
+  const key = slug + "/" + s;
+  if (tafsirMem.has(key)) return tafsirMem.get(key);
+  const data = await cachedFetchJSON(TAFSIR_BASE + slug + "/" + s + ".json");
+  const list = Array.isArray(data) ? data : (data && data.ayahs) || [];
+  const n = SURAHS[s - 1].count;
+  const arr = new Array(n).fill("");
+  for (const e of list) {
+    if (!e || typeof e.text !== "string") continue;
+    const a = parseInt(e.ayah, 10);
+    if (!a || a < 1 || a > n) continue;
+    const t = e.text.trim();
+    if (t) arr[a - 1] = arr[a - 1] ? arr[a - 1] + "\n" + t : t;
+  }
+  if (tafsirMem.size > 12) tafsirMem.clear();
+  tafsirMem.set(key, arr);
+  return arr;
+}
+function entryFor(arr, a) {
+  if (!arr || a - 1 >= arr.length) return "";
+  if (arr[a - 1]) return arr[a - 1];
+  for (let i = a - 2; i >= 0; i--) if (arr[i]) return arr[i];
+  return "";
+}
+async function getTafsir(slug, s, a) {
+  return entryFor(await loadTafsirSurah(slug, s), a);
+}
+</script>
+<script>
+"use strict";
+/* ================= Navigation ================= */
+let cur = { s: state.last.s || 1, a: state.last.a || 1 };
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  if (name === "compare") renderCompare();
+  if (name === "bookmarks") renderBookmarks();
+  if (name === "settings") renderScheduleInfo();
+  window.scrollTo({ top: 0 });
+}
+$("tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-view]");
+  if (b) showView(b.dataset.view);
+});
+
+/* ================= Ayah view ================= */
+function fillTafsirSelect(sel, value) {
+  sel.innerHTML = "";
+  for (const t of CATALOG) {
+    const o = document.createElement("option");
+    o.value = t.slug; o.textContent = t.name;
+    sel.appendChild(o);
+  }
+  sel.value = value;
+}
+function isBookmarked(s, a) { return state.bookmarks.some(b => b.s === s && b.a === a); }
+
+let renderToken = 0;
+async function renderAyah() {
+  const tok = ++renderToken;
+  state.last = { s: cur.s, a: cur.a }; save();
+  $("surahTitle").textContent = t('surah_word') + " " + SURAHS[cur.s - 1].name;
+  $("ayahMeta").textContent = t('ayah_meta').replace('{a}', cur.a).replace('{n}', SURAHS[cur.s - 1].count)
+    .replace('{g}', globalIndex(cur.s, cur.a) + 1).replace('{t}', TOTAL);
+  $("jumpSurah").value = String(cur.s);
+  $("jumpAyah").value = cur.a;
+  $("jumpAyah").max = SURAHS[cur.s - 1].count;
+  const sched = locate(scheduledIndex());
+  $("nowChip").classList.toggle("show", sched.s !== cur.s || sched.a !== cur.a);
+  $("bookmarkBtn").textContent = isBookmarked(cur.s, cur.a) ? t('bookmark_saved') : t('bookmark_save');
+
+  $("ayahText").textContent = quran ? ayahText(cur.s, cur.a) : "…";
+  $("tafsirName").textContent = tafsirName(state.slug);
+  $("ayahError").innerHTML = "";
+  if (!quran) {
+    $("tafsirArea").innerHTML = '<div class="loading"><div class="spinner"></div>' + t('loading_quran') + '</div>';
+    try { await loadQuran(); } catch (e) {
+      if (tok !== renderToken) return;
+      $("ayahError").innerHTML = '<div class="error-box">' + t('quran_err') + '</div>';
+      $("tafsirArea").innerHTML = "";
+      return;
+    }
+    if (tok !== renderToken) return;
+    $("ayahText").textContent = ayahText(cur.s, cur.a);
+  }
+  renderTranslation(tok);
+  $("tafsirArea").innerHTML = '<div class="loading"><div class="spinner"></div>' + t('loading_tafsir') + '</div>';
+  try {
+    const txt = await getTafsir(state.slug, cur.s, cur.a);
+    if (tok !== renderToken) return;
+    if (txt) {
+      const div = document.createElement("div");
+      div.className = "tafsir-body"; div.textContent = txt;
+      $("tafsirArea").innerHTML = ""; $("tafsirArea").appendChild(div);
+    } else {
+      $("tafsirArea").innerHTML = '<div class="empty-note">' + t('no_tafsir') + '</div>';
+    }
+  } catch (e) {
+    if (tok !== renderToken) return;
+    $("tafsirArea").innerHTML = '<div class="error-box">' + t('tafsir_err') + '</div>';
+  }
+}
+function goTo(s, a) {
+  s = Math.min(114, Math.max(1, s | 0));
+  a = Math.min(SURAHS[s - 1].count, Math.max(1, a | 0));
+  cur = { s, a };
+  renderAyah();
+}
+function step(d) { const loc = locate(globalIndex(cur.s, cur.a) + d); goTo(loc.s, loc.a); }
+
+$("prevBtn").addEventListener("click", () => step(-1));
+$("nextBtn").addEventListener("click", () => step(1));
+$("randomBtn").addEventListener("click", () => { const loc = locate(Math.floor(Math.random() * TOTAL)); goTo(loc.s, loc.a); });
+$("nowChip").addEventListener("click", () => { const loc = locate(scheduledIndex()); goTo(loc.s, loc.a); });
+$("jumpBtn").addEventListener("click", () => goTo(parseInt($("jumpSurah").value, 10), parseInt($("jumpAyah").value, 10) || 1));
+$("tafsirSelect").addEventListener("change", () => { state.slug = $("tafsirSelect").value; save(); $("setTafsir").value = state.slug; renderAyah(); });
+$("bookmarkBtn").addEventListener("click", () => {
+  if (isBookmarked(cur.s, cur.a)) state.bookmarks = state.bookmarks.filter(b => !(b.s === cur.s && b.a === cur.a));
+  else state.bookmarks.push({ s: cur.s, a: cur.a });
+  save();
+  $("bookmarkBtn").textContent = isBookmarked(cur.s, cur.a) ? t('bookmark_saved') : t('bookmark_save');
+});
+$("compareBtn").addEventListener("click", () => showView("compare"));
+
+/* ================= Surah list ================= */
+function renderSurahList(filter) {
+  const box = $("surahList"); box.innerHTML = "";
+  SURAHS.forEach((s, i) => {
+    if (filter && !s.name.includes(filter)) return;
+    const b = document.createElement("button");
+    b.className = "list-item";
+    b.innerHTML = '<span class="num"></span><span class="grow"></span><span class="sub"></span>';
+    b.querySelector(".num").textContent = i + 1;
+    b.querySelector(".grow").textContent = t('surah_word') + " " + s.name;
+    b.querySelector(".sub").textContent = s.count + t('ayahs_suffix');
+    b.addEventListener("click", () => { goTo(i + 1, 1); showView("ayah"); });
+    box.appendChild(b);
+  });
+  if (!box.children.length) box.innerHTML = '<div class="empty-note">' + t('no_surah_match') + '</div>';
+}
+$("surahFilter").addEventListener("input", () => renderSurahList($("surahFilter").value.trim()));
+
+/* ================= Search ================= */
+let normIndex = null;
+function buildNormIndex() {
+  if (normIndex || !quran) return;
+  normIndex = new Array(TOTAL);
+  for (let s = 1; s <= 114; s++) for (let a = 1; a <= SURAHS[s - 1].count; a++) {
+    normIndex[globalIndex(s, a)] = normalizeArabic(quran[s - 1][a - 1]);
+  }
+}
+async function doSearch() {
+  const q = $("searchInput").value.trim();
+  const box = $("searchResults"); box.innerHTML = "";
+  if (!q) return;
+  $("searchStatus").style.display = "block";
+  try { await loadQuran(); } catch (e) {
+    $("searchStatus").style.display = "none";
+    box.innerHTML = '<div class="error-box">' + t('search_quran_err') + '</div>';
+    return;
+  }
+  buildNormIndex();
+  const nq = normalizeArabic(q);
+  const results = [];
+  if (nq) {
+    for (let i = 0; i < TOTAL && results.length < 100; i++) {
+      if (normIndex[i].includes(nq)) results.push(locate(i));
+    }
+  }
+  $("searchStatus").style.display = "none";
+  if (!results.length) { box.innerHTML = '<div class="empty-note">' + t('no_results') + '</div>'; return; }
+  const head = document.createElement("div");
+  head.className = "ayah-meta";
+  head.textContent = t('results_head').replace('{n}', results.length) + (results.length >= 100 ? t('results_capped_suffix') : "");
+  box.appendChild(head);
+  for (const r of results) {
+    const b = document.createElement("button");
+    b.className = "list-item";
+    const t = ayahText(r.s, r.a);
+    b.innerHTML = '<span class="grow"><span class="sub"></span><br><span class="result-ayah"></span></span>';
+    b.querySelector(".sub").textContent = t('surah_ayah_row').replace('{s}', SURAHS[r.s - 1].name).replace('{a}', r.a);
+    b.querySelector(".result-ayah").textContent = t.length > 140 ? t.slice(0, 140) + "…" : t;
+    b.addEventListener("click", () => { goTo(r.s, r.a); showView("ayah"); });
+    box.appendChild(b);
+  }
+}
+$("searchBtn").addEventListener("click", doSearch);
+$("searchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") doSearch(); });
+
+/* ================= Compare ================= */
+function renderCompareChecks() {
+  const box = $("cmpChecks"); box.innerHTML = "";
+  for (const t of CATALOG) {
+    const lab = document.createElement("label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.value = t.slug;
+    cb.checked = state.compare.includes(t.slug);
+    cb.addEventListener("change", () => {
+      if (cb.checked) state.compare.push(t.slug);
+      else state.compare = state.compare.filter(x => x !== t.slug);
+      save(); renderCompareSections();
+    });
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(t.name));
+    box.appendChild(lab);
+  }
+}
+let cmpToken = 0;
+async function renderCompare() {
+  $("cmpSurahTitle").textContent = t('surah_word') + " " + SURAHS[cur.s - 1].name;
+  $("cmpAyahMeta").textContent = t('cmp_ayah_meta').replace('{a}', cur.a);
+  $("cmpAyahText").textContent = quran ? ayahText(cur.s, cur.a) : "…";
+  if (!quran) { try { await loadQuran(); $("cmpAyahText").textContent = ayahText(cur.s, cur.a); } catch (e) {} }
+  renderCompareSections();
+}
+async function renderCompareSections() {
+  const tok = ++cmpToken;
+  const box = $("cmpSections"); box.innerHTML = "";
+  const ordered = CATALOG.map(t => t.slug).filter(s => state.compare.includes(s));
+  if (!ordered.length) { box.innerHTML = '<div class="empty-note">' + t('pick_one') + '</div>'; return; }
+  for (const slug of ordered) {
+    const sec = document.createElement("div");
+    sec.className = "tafsir-box";
+    const h = document.createElement("h3"); h.textContent = tafsirName(slug);
+    const body = document.createElement("div");
+    body.innerHTML = '<div class="loading"><div class="spinner"></div>' + t('loading') + '</div>';
+    sec.appendChild(h); sec.appendChild(body); box.appendChild(sec);
+    getTafsir(slug, cur.s, cur.a).then(txt => {
+      if (tok !== cmpToken) return;
+      body.innerHTML = "";
+      if (txt) { const d = document.createElement("div"); d.className = "tafsir-body"; d.textContent = txt; body.appendChild(d); }
+      else body.innerHTML = '<div class="empty-note">' + t('no_tafsir') + '</div>';
+    }).catch(() => {
+      if (tok !== cmpToken) return;
+      body.innerHTML = '<div class="error-box">' + t('load_one_err') + '</div>';
+    });
+  }
+}
+
+/* ================= Bookmarks ================= */
+function renderBookmarks() {
+  const box = $("bookmarkList"); box.innerHTML = "";
+  if (!state.bookmarks.length) {
+    box.innerHTML = '<div class="empty-note">' + t('bookmarks_empty') + '</div>';
+    return;
+  }
+  const items = state.bookmarks.slice().sort((x, y) => globalIndex(x.s, x.a) - globalIndex(y.s, y.a));
+  for (const bm of items) {
+    const row = document.createElement("div");
+    row.className = "list-item"; row.style.cursor = "default";
+    const main = document.createElement("button");
+    main.className = "grow"; main.style.cssText = "background:none;border:none;font:inherit;text-align:right;cursor:pointer;padding:0";
+    const t = quran ? ayahText(bm.s, bm.a) : "";
+    main.innerHTML = '<span class="sub"></span>' + (t ? '<br><span class="result-ayah"></span>' : '');
+    main.querySelector(".sub").textContent = t('surah_ayah_row').replace('{s}', SURAHS[bm.s - 1].name).replace('{a}', bm.a);
+    if (t) main.querySelector(".result-ayah").textContent = t.length > 120 ? t.slice(0, 120) + "…" : t;
+    main.addEventListener("click", () => { goTo(bm.s, bm.a); showView("ayah"); });
+    const del = document.createElement("button");
+    del.className = "del"; del.textContent = t('delete_btn');
+    del.addEventListener("click", () => {
+      state.bookmarks = state.bookmarks.filter(b => !(b.s === bm.s && b.a === bm.a));
+      save(); renderBookmarks();
+      if (cur.s === bm.s && cur.a === bm.a) $("bookmarkBtn").textContent = t('bookmark_save');
+    });
+    row.appendChild(main); row.appendChild(del);
+    box.appendChild(row);
+  }
+}
+
+/* ================= Settings ================= */
+function renderScheduleInfo() {
+  const idx = scheduledIndex();
+  const loc = locate(idx);
+  const stepMs = state.intervalMinutes * 60 * 1000;
+  const steps = Math.floor((Date.now() - state.anchorTime) / stepMs);
+  const next = new Date(state.anchorTime + (steps + 1) * stepMs);
+  $("scheduleInfo").innerHTML = "";
+  const p = document.createElement("p");
+  p.style.cssText = "margin:0; font-size:14.5px";
+  p.textContent = t('schedule_info').replace('{s}', SURAHS[loc.s - 1].name).replace('{a}', loc.a)
+    .replace('{d}', next.toLocaleString(state.lang === "ar" ? "ar-EG" : langCfg().htmlLang));
+  $("scheduleInfo").appendChild(p);
+}
+$("setTafsir").addEventListener("change", () => { state.slug = $("setTafsir").value; save(); $("tafsirSelect").value = state.slug; renderAyah(); });
+$("setInterval").addEventListener("change", () => {
+  // changing the interval restarts the schedule from the current slot ayah, now
+  state.anchorIndex = scheduledIndex();
+  state.anchorTime = Date.now();
+  state.intervalMinutes = parseInt($("setInterval").value, 10);
+  save(); renderScheduleInfo(); renderAyah();
+});
+$("anchorHereBtn").addEventListener("click", () => {
+  state.anchorIndex = globalIndex(cur.s, cur.a);
+  state.anchorTime = Date.now();
+  save(); renderScheduleInfo(); renderAyah();
+});
+$("clearDataBtn").addEventListener("click", async () => {
+  let msg = t('cleared_msg');
+  try {
+    if ("caches" in window) { await caches.delete("tafsir-data-v1"); }
+    tafsirMem.clear();
+  } catch (e) { msg = t('clear_err'); }
+  $("clearDataMsg").textContent = msg;
+});
+
+/* ================= Share as image ================= */
+let shareBlob = null;
+function wrapText(ctx, text, maxW) {
+  const lines = [];
+  for (const para of String(text).split("\n")) {
+    if (!para.trim()) { lines.push(""); continue; }
+    let line = "";
+    for (const word of para.split(/\s+/)) {
+      const test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = word; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+  }
+  return lines;
+}
+async function makeShareImage() {
+  const txt = await getTafsir(state.slug, cur.s, cur.a).catch(() => "");
+  const W = 1080, PAD = 64, CW = W - PAD * 2;
+  const cv = document.createElement("canvas");
+  const ctx = cv.getContext("2d");
+  const fAyah = '46px "Amiri Quran","Scheherazade New",serif';
+  const fBody = '32px "Noto Kufi Arabic",Tahoma,sans-serif';
+  const fHead = 'bold 40px "Noto Kufi Arabic",Tahoma,sans-serif';
+  ctx.font = fAyah; const ayahLines = wrapText(ctx, ayahText(cur.s, cur.a), CW);
+  const tafsirText = txt.length > 3500 ? txt.slice(0, 3500) + "…" : txt;
+  ctx.font = fBody; const bodyLines = tafsirText ? wrapText(ctx, tafsirText, CW) : [];
+  // v2.4: include the meaning translation in the share image when a
+  // non-Arabic UI language is selected.
+  let trText = "", trName = "";
+  if (state.lang !== "ar" && TRANS_EDITIONS[state.lang]) {
+    try { await loadTranslation(state.lang); trText = translationText(cur.s, cur.a); trName = TRANS_EDITIONS[state.lang].name; } catch (e) {}
+  }
+  const trLines = trText ? wrapText(ctx, trText, CW) : [];
+  let H = 150 + 54 + 30 + ayahLines.length * 78 + 34 + 44 + 26;
+  if (trLines.length) H += trLines.length * 54 + 76;
+  if (bodyLines.length) H += bodyLines.length * 54 + 20;
+  H += 90;
+  cv.width = W; cv.height = H;
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#14532d"; ctx.fillRect(0, 0, W, 118);
+  ctx.fillStyle = "#e8c56e"; ctx.font = fHead; ctx.textAlign = "center"; ctx.direction = "rtl";
+  ctx.fillText("آية وتفسير", W / 2, 76);
+  let y = 118 + 58;
+  ctx.fillStyle = "#14532d"; ctx.font = 'bold 34px "Noto Kufi Arabic",Tahoma,sans-serif';
+  ctx.fillText("سورة " + SURAHS[cur.s - 1].name + " — الآية " + cur.a, W / 2, y);
+  y += 44;
+  ctx.strokeStyle = "#ad8a2a"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 120, y); ctx.lineTo(W / 2 + 120, y); ctx.stroke();
+  y += 66;
+  ctx.fillStyle = "#1b3a24"; ctx.font = fAyah;
+  for (const ln of ayahLines) { ctx.fillText(ln, W / 2, y); y += 78; }
+  if (trLines.length) {
+    y += 6;
+    const rtlTr = langCfg().dir === "rtl";
+    ctx.fillStyle = "#ad8a2a"; ctx.font = 'bold 32px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.direction = rtlTr ? "rtl" : "ltr";
+    ctx.textAlign = rtlTr ? "right" : "left";
+    ctx.fillText(t('translation_label') + " — " + trName, rtlTr ? W - PAD : PAD, y);
+    y += 48;
+    ctx.fillStyle = "#333333"; ctx.font = fBody;
+    for (const ln of trLines) { ctx.fillText(ln, rtlTr ? W - PAD : PAD, y); y += 54; }
+    ctx.direction = "rtl"; ctx.textAlign = "center";
+  }
+  if (bodyLines.length) {
+    y += 6;
+    ctx.fillStyle = "#ad8a2a"; ctx.font = 'bold 32px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.textAlign = "right";
+    ctx.fillText("«" + tafsirName(state.slug) + "»", W - PAD, y);
+    y += 48;
+    ctx.fillStyle = "#333333"; ctx.font = fBody;
+    for (const ln of bodyLines) { ctx.fillText(ln, W - PAD, y); y += 54; }
+  }
+  ctx.fillStyle = "#616161"; ctx.font = '24px "Noto Kufi Arabic",Tahoma,sans-serif'; ctx.textAlign = "center";
+  ctx.fillText("تطبيق آية وتفسير", W / 2, H - 34);
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+$("shareBtn").addEventListener("click", async () => {
+  $("shareBtn").disabled = true;
+  try {
+    shareBlob = await makeShareImage();
+    if (!shareBlob) throw new Error("blob");
+    $("shareImg").src = URL.createObjectURL(shareBlob);
+    $("shareDialog").showModal();
+  } catch (e) {
+    alert(t('share_fail'));
+  }
+  $("shareBtn").disabled = false;
+});
+$("shareCloseBtn").addEventListener("click", () => $("shareDialog").close());
+$("shareDlBtn").addEventListener("click", () => {
+  if (!shareBlob) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(shareBlob);
+  a.download = "ayah-" + cur.s + "-" + cur.a + ".png";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+$("shareDoBtn").addEventListener("click", async () => {
+  if (!shareBlob) return;
+  const file = new File([shareBlob], "ayah-" + cur.s + "-" + cur.a + ".png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: t('share_doc_title') }); } catch (e) {}
+  } else if (navigator.share) {
+    try { await navigator.share({ title: t('share_doc_title'), text: t('surah_ayah_row').replace('{s}', SURAHS[cur.s - 1].name).replace('{a}', cur.a) }); } catch (e) {}
+  } else {
+    $("shareDlBtn").click();
+  }
+});
+
+"use strict";
+/* ================= i18n (v2.4) =================
+   Six UI languages mirroring the Android app: Arabic (default), English,
+   Urdu, French, Indonesian, Turkish. Non-Arabic languages also show the
+   ayah's meaning translation under the ayah, loaded at runtime from the
+   same fawazahmed0/quran-api editions the Android app bundles. */
+const LANGS = [
+  { code: "ar", name: "العربية", htmlLang: "ar", dir: "rtl" },
+  { code: "en", name: "English", htmlLang: "en", dir: "ltr" },
+  { code: "ur", name: "اردو", htmlLang: "ur", dir: "rtl" },
+  { code: "fr", name: "Français", htmlLang: "fr", dir: "ltr" },
+  { code: "in", name: "Bahasa Indonesia", htmlLang: "id", dir: "ltr" },
+  { code: "tr", name: "Türkçe", htmlLang: "tr", dir: "ltr" }
+];
+const TRANS_EDITIONS = {
+  en: { slug: "eng-ummmuhammad", name: "Sahih International" },
+  ur: { slug: "urd-fatehmuhammadja", name: "فتح محمد جالندھری" },
+  fr: { slug: "fra-muhammadhamidul", name: "Muhammad Hamidullah" },
+  in: { slug: "ind-indonesianislam", name: "Kementerian Agama RI" },
+  tr: { slug: "tur-diyanetisleri", name: "Diyanet İşleri Başkanlığı" }
+};
+const INTERVAL_VALUES = [1, 5, 10, 15, 30, 60, 120, 180, 360, 720, 1440];
+const I18N = {
+ar: {
+  tab_ayah: "الآية والتفسير", tab_surahs: "السور", tab_search: "البحث", tab_compare: "المقارنة", tab_bookmarks: "المحفوظة", tab_settings: "الإعدادات",
+  now_chip: "⟲ العودة إلى «آية الآن»", go: "اذهب", tafsir_label: "التفسير",
+  bookmark_save: "☆ حفظ الآية", bookmark_saved: "★ محفوظة",
+  share_image: "مشاركة كصورة", compare_btn: "مقارنة التفاسير",
+  prev: "السابق", random: "آية عشوائية", next: "التالي",
+  surah_word: "سورة",
+  ayah_meta: "الآية {a} من {n} — رقمها في المصحف {g} من {t}",
+  loading_quran: "جارٍ تحميل نص القرآن…", loading_tafsir: "جارٍ تحميل التفسير…", loading: "جارٍ التحميل…",
+  quran_err: "تعذّر تحميل نص القرآن. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.",
+  tafsir_err: "تعذّر تحميل التفسير. تحقق من الاتصال بالإنترنت (تُحفظ السور المفتوحة سابقًا على الجهاز وتعمل دون اتصال).",
+  search_quran_err: "تعذّر تحميل نص القرآن للبحث. تحقق من الاتصال بالإنترنت.",
+  no_tafsir: "لا يوجد تفسير متاح لهذه الآية في هذا الكتاب.",
+  surah_filter_ph: "ابحث باسم السورة…", search_ph: "ابحث في نص القرآن الكريم…", search_btn: "بحث", searching: "جارٍ البحث…",
+  no_surah_match: "لا توجد سورة مطابقة.", ayahs_suffix: " آية",
+  results_head: "عدد النتائج: {n}", results_capped_suffix: " (بحد أقصى 100 — كن أكثر تحديدًا)", no_results: "لا توجد نتائج مطابقة.",
+  surah_ayah_row: "سورة {s} — الآية {a}", cmp_ayah_meta: "الآية {a}",
+  cmp_pick_label: "اختر التفاسير للمقارنة (تُحفظ اختياراتك)",
+  pick_one: "اختر تفسيرًا واحدًا على الأقل للمقارنة.", load_one_err: "تعذّر تحميل هذا التفسير.",
+  bookmarks_empty: "لا توجد آيات محفوظة بعد. افتح أي آية واضغط «حفظ الآية».", delete_btn: "حذف",
+  settings_tafsir_title: "التفسير الافتراضي", settings_lang_title: "لغة التطبيق",
+  schedule_title: "جدول «آية الآن»",
+  schedule_desc: "اختر الفترة الزمنية، وسيعرض التطبيق عند فتحه الآية المستحقة في الوقت الحالي (آيات متتابعة من المصحف بحسب الجدول).",
+  interval_label: "كل قد إيه آية جديدة؟",
+  intervals: ["كل دقيقة", "كل 5 دقائق", "كل 10 دقائق", "كل 15 دقيقة", "كل 30 دقيقة", "كل ساعة", "كل ساعتين", "كل 3 ساعات", "كل 6 ساعات", "كل 12 ساعة", "كل 24 ساعة (يوميًا)"],
+  anchor_here: "ابدأ الجدول من الآية المعروضة الآن",
+  note_html: "<strong>تنبيه عن الإشعارات:</strong> متصفحات آيفون (Safari) لا تسمح لتطبيقات الويب بإرسال إشعارات مجدولة محليًا، لذلك لا تستطيع هذه النسخة إرسال إشعار في الموعد بنفسها؛ بدلًا من ذلك تعرض لك «آية الآن» المحسوبة من جدولك فور فتح التطبيق. إن أردت إشعارات مجدولة فعلية، استخدم نسخة أندرويد من التطبيق.",
+  data_title: "البيانات المحفوظة على الجهاز",
+  data_desc: "تُحفظ السور والتفاسير التي تفتحها على جهازك تلقائيًا، لتعمل لاحقًا دون اتصال بالإنترنت.",
+  clear_data: "مسح البيانات المحفوظة", cleared_msg: "تم مسح البيانات المحفوظة.", clear_err: "حدث خطأ أثناء المسح.",
+  schedule_info: "آية الآن بحسب الجدول: سورة {s} — الآية {a} • الآية التالية: {d}",
+  share_title: "صورة المشاركة", share_btn: "مشاركة", download_img: "تحميل الصورة", close: "إغلاق",
+  share_note: "على آيفون: يمكنك أيضًا الضغط مطولًا على الصورة لحفظها في الصور.",
+  share_fail: "تعذّر إنشاء الصورة. حاول مرة أخرى بعد تحميل التفسير.", share_doc_title: "تفسير آية",
+  footer_text: "آية وتفسير — نص القرآن من Tanzil (عبر quran-api)، ونصوص التفاسير من مشروع tafsir_api المفتوح.",
+  translation_label: "ترجمة المعاني", no_translation: "تعذّرت تحميل الترجمة."
+},
+en: {
+  tab_ayah: "Ayah & Tafsir", tab_surahs: "Surahs", tab_search: "Search", tab_compare: "Compare", tab_bookmarks: "Bookmarks", tab_settings: "Settings",
+  now_chip: "⟲ Back to the scheduled ayah", go: "Go", tafsir_label: "Tafsir",
+  bookmark_save: "☆ Save ayah", bookmark_saved: "★ Saved",
+  share_image: "Share as image", compare_btn: "Compare tafsirs",
+  prev: "Previous", random: "Random ayah", next: "Next",
+  surah_word: "Surah",
+  ayah_meta: "Ayah {a} of {n} — no. {g} of {t} in the Mushaf",
+  loading_quran: "Loading the Quran text…", loading_tafsir: "Loading the tafsir…", loading: "Loading…",
+  quran_err: "Couldn't load the Quran text. Check your internet connection and try again.",
+  tafsir_err: "Couldn't load the tafsir. Check your internet connection (surahs opened before are saved on the device and work offline).",
+  search_quran_err: "Couldn't load the Quran text for search. Check your internet connection.",
+  no_tafsir: "No tafsir is available for this ayah in this book.",
+  surah_filter_ph: "Search by surah name…", search_ph: "Search the Holy Quran text…", search_btn: "Search", searching: "Searching…",
+  no_surah_match: "No matching surah.", ayahs_suffix: " ayahs",
+  results_head: "Results: {n}", results_capped_suffix: " (max 100 — be more specific)", no_results: "No matching results.",
+  surah_ayah_row: "{s} — Ayah {a}", cmp_ayah_meta: "Ayah {a}",
+  cmp_pick_label: "Choose the tafsirs to compare (your choices are saved)",
+  pick_one: "Choose at least one tafsir to compare.", load_one_err: "Couldn't load this tafsir.",
+  bookmarks_empty: "No saved ayahs yet. Open any ayah and tap 'Save ayah'.", delete_btn: "Delete",
+  settings_tafsir_title: "Default tafsir", settings_lang_title: "App language",
+  schedule_title: "\"Ayah Now\" schedule",
+  schedule_desc: "Pick the interval, and whenever you open the app it will show the ayah that is due at that moment (sequential ayat from the Mushaf, per the schedule).",
+  interval_label: "How often a new ayah?",
+  intervals: ["Every minute", "Every 5 minutes", "Every 10 minutes", "Every 15 minutes", "Every 30 minutes", "Every hour", "Every 2 hours", "Every 3 hours", "Every 6 hours", "Every 12 hours", "Every 24 hours (daily)"],
+  anchor_here: "Start the schedule from the ayah shown now",
+  note_html: "<strong>About notifications:</strong> iPhone browsers (Safari) do not let web apps send locally scheduled notifications, so this version cannot notify you at the scheduled time by itself; instead it shows you the computed \"ayah now\" as soon as you open the app. For real scheduled notifications, use the Android app.",
+  data_title: "Data saved on this device",
+  data_desc: "Surahs and tafsirs you open are saved on your device automatically, so they work offline later.",
+  clear_data: "Clear saved data", cleared_msg: "Saved data cleared.", clear_err: "An error occurred while clearing.",
+  schedule_info: "Scheduled ayah now: Surah {s} — Ayah {a} • Next ayah: {d}",
+  share_title: "Share image", share_btn: "Share", download_img: "Download image", close: "Close",
+  share_note: "On iPhone: you can also long-press the image to save it to Photos.",
+  share_fail: "Couldn't create the image. Try again after the tafsir has loaded.", share_doc_title: "Ayah tafsir",
+  footer_text: "Ayah & Tafsir — Quran text from Tanzil (via quran-api); tafsir texts from the open tafsir_api project.",
+  translation_label: "Translation of the meanings", no_translation: "Couldn't load the translation."
+},
+ur: {
+  tab_ayah: "آیت و تفسیر", tab_surahs: "سورتیں", tab_search: "تلاش", tab_compare: "موازنہ", tab_bookmarks: "محفوظات", tab_settings: "ترتیبات",
+  now_chip: "⟲ طے شدہ آیت پر واپس", go: "جائیں", tafsir_label: "تفسیر",
+  bookmark_save: "☆ آیت محفوظ کریں", bookmark_saved: "★ محفوظ ہے",
+  share_image: "تصویر کے طور پر شیئر کریں", compare_btn: "تفاسیر کا موازنہ",
+  prev: "پچھلا", random: "بے ترتیب آیت", next: "اگلا",
+  surah_word: "سورۂ",
+  ayah_meta: "آیت {a} از {n} — مصحف میں نمبر {g} از {t}",
+  loading_quran: "قرآن کا متن لوڈ ہو رہا ہے…", loading_tafsir: "تفسیر لوڈ ہو رہی ہے…", loading: "لوڈ ہو رہا ہے…",
+  quran_err: "قرآن کا متن لوڈ نہیں ہو سکا۔ انٹرنیٹ کنکشن چیک کر کے دوبارہ کوشش کریں۔",
+  tafsir_err: "تفسیر لوڈ نہیں ہو سکی۔ انٹرنیٹ کنکشن چیک کریں (پہلے کھولی گئی سورتیں آلے پر محفوظ ہیں اور آف لائن چلتی ہیں)۔",
+  search_quran_err: "تلاش کے لیے قرآن کا متن لوڈ نہیں ہو سکا۔ انٹرنیٹ کنکشن چیک کریں۔",
+  no_tafsir: "اس کتاب میں اس آیت کی تفسیر دستیاب نہیں۔",
+  surah_filter_ph: "سورہ کے نام سے تلاش کریں…", search_ph: "قرآن کریم کے متن میں تلاش کریں…", search_btn: "تلاش کریں", searching: "تلاش جاری ہے…",
+  no_surah_match: "کوئی سورہ مماثل نہیں۔", ayahs_suffix: " آیات",
+  results_head: "نتائج: {n}", results_capped_suffix: " (زیادہ سے زیادہ 100 — مزید مخصوص لکھیں)", no_results: "کوئی نتیجہ نہیں ملا۔",
+  surah_ayah_row: "سورۂ {s} — آیت {a}", cmp_ayah_meta: "آیت {a}",
+  cmp_pick_label: "موازنے کے لیے تفاسیر منتخب کریں (آپ کے انتخاب محفوظ رہتے ہیں)",
+  pick_one: "موازنے کے لیے کم از کم ایک تفسیر منتخب کریں۔", load_one_err: "یہ تفسیر لوڈ نہیں ہو سکی۔",
+  bookmarks_empty: "ابھی کوئی آیت محفوظ نہیں۔ کوئی آیت کھول کر «آیت محفوظ کریں» دبائیں۔", delete_btn: "حذف کریں",
+  settings_tafsir_title: "طے شدہ تفسیر", settings_lang_title: "ایپ کی زبان",
+  schedule_title: "«ابھی کی آیت» کا جدول",
+  schedule_desc: "وقفہ منتخب کریں؛ ایپ کھولنے پر اس وقت کی مستحق آیت دکھائی جائے گی (جدول کے مطابق مصحف کی متتابع آیات)۔",
+  interval_label: "کتنی دیر بعد نئی آیت؟",
+  intervals: ["ہر منٹ", "ہر 5 منٹ", "ہر 10 منٹ", "ہر 15 منٹ", "ہر 30 منٹ", "ہر گھنٹہ", "ہر 2 گھنٹے", "ہر 3 گھنٹے", "ہر 6 گھنٹے", "ہر 12 گھنٹے", "ہر 24 گھنٹے (روزانہ)"],
+  anchor_here: "جدول یہیں دکھائی گئی آیت سے شروع کریں",
+  note_html: "<strong>اطلاعات کے بارے میں:</strong> آئی فون براؤزرز (Safari) ویب ایپس کو مقامی طور پر طے شدہ اطلاعات بھیجنے کی اجازت نہیں دیتے، اس لیے یہ نسخہ خود وقت پر اطلاع نہیں بھیج سکتا؛ اس کے بجائے ایپ کھولتے ہی آپ کو جدول کے مطابق «ابھی کی آیت» دکھا دیتا ہے۔ اصل طے شدہ اطلاعات کے لیے اینڈرائیڈ ایپ استعمال کریں۔",
+  data_title: "آلے پر محفوظ ڈیٹا",
+  data_desc: "جو سورتیں اور تفاسیر آپ کھولتے ہیں وہ خودکار طور پر آپ کے آلے پر محفوظ ہو جاتی ہیں تاکہ بعد میں آف لائن بھی چلیں۔",
+  clear_data: "محفوظ ڈیٹا صاف کریں", cleared_msg: "محفوظ ڈیٹا صاف ہو گیا۔", clear_err: "صاف کرنے میں خرابی ہوئی۔",
+  schedule_info: "جدول کے مطابق ابھی کی آیت: سورۂ {s} — آیت {a} • اگلی آیت: {d}",
+  share_title: "شیئر تصویر", share_btn: "شیئر کریں", download_img: "تصویر ڈاؤن لوڈ کریں", close: "بند کریں",
+  share_note: "آئی فون پر: تصویر کو دیر تک دبا کر بھی تصاویر میں محفوظ کر سکتے ہیں۔",
+  share_fail: "تصویر نہیں بن سکی۔ تفسیر لوڈ ہونے کے بعد دوبارہ کوشش کریں۔", share_doc_title: "آیت کی تفسیر",
+  footer_text: "آیہ و تفسیر — قرآن کا متن Tanzil سے (بذریعہ quran-api)، اور تفاسیر کے متون کھلے منصوبے tafsir_api سے۔",
+  translation_label: "معانی کا ترجمہ", no_translation: "ترجمہ لوڈ نہیں ہو سکا۔"
+},
+fr: {
+  tab_ayah: "Verset & commentaire", tab_surahs: "Sourates", tab_search: "Recherche", tab_compare: "Comparer", tab_bookmarks: "Favoris", tab_settings: "Paramètres",
+  now_chip: "⟲ Retour au verset programmé", go: "Aller", tafsir_label: "Commentaire",
+  bookmark_save: "☆ Enregistrer le verset", bookmark_saved: "★ Enregistré",
+  share_image: "Partager en image", compare_btn: "Comparer les commentaires",
+  prev: "Précédent", random: "Verset aléatoire", next: "Suivant",
+  surah_word: "Sourate",
+  ayah_meta: "Verset {a} sur {n} — n° {g} sur {t} dans le Mushaf",
+  loading_quran: "Chargement du texte du Coran…", loading_tafsir: "Chargement du commentaire…", loading: "Chargement…",
+  quran_err: "Impossible de charger le texte du Coran. Vérifiez votre connexion Internet et réessayez.",
+  tafsir_err: "Impossible de charger le commentaire. Vérifiez votre connexion Internet (les sourates déjà ouvertes sont enregistrées sur l'appareil et fonctionnent hors ligne).",
+  search_quran_err: "Impossible de charger le texte du Coran pour la recherche. Vérifiez votre connexion Internet.",
+  no_tafsir: "Aucun commentaire n'est disponible pour ce verset dans ce livre.",
+  surah_filter_ph: "Rechercher par nom de sourate…", search_ph: "Rechercher dans le texte du Saint Coran…", search_btn: "Rechercher", searching: "Recherche en cours…",
+  no_surah_match: "Aucune sourate correspondante.", ayahs_suffix: " versets",
+  results_head: "Résultats : {n}", results_capped_suffix: " (100 max — soyez plus précis)", no_results: "Aucun résultat correspondant.",
+  surah_ayah_row: "{s} — Verset {a}", cmp_ayah_meta: "Verset {a}",
+  cmp_pick_label: "Choisissez les commentaires à comparer (vos choix sont enregistrés)",
+  pick_one: "Choisissez au moins un commentaire à comparer.", load_one_err: "Impossible de charger ce commentaire.",
+  bookmarks_empty: "Aucun verset enregistré pour le moment. Ouvrez un verset et touchez « Enregistrer le verset ».", delete_btn: "Supprimer",
+  settings_tafsir_title: "Commentaire par défaut", settings_lang_title: "Langue de l'application",
+  schedule_title: "Programme « Verset du moment »",
+  schedule_desc: "Choisissez l'intervalle : à chaque ouverture, l'application affichera le verset dû à ce moment-là (versets séquentiels du Mushaf, selon le programme).",
+  interval_label: "À quelle fréquence un nouveau verset ?",
+  intervals: ["Chaque minute", "Toutes les 5 minutes", "Toutes les 10 minutes", "Toutes les 15 minutes", "Toutes les 30 minutes", "Toutes les heures", "Toutes les 2 heures", "Toutes les 3 heures", "Toutes les 6 heures", "Toutes les 12 heures", "Toutes les 24 heures (quotidien)"],
+  anchor_here: "Commencer le programme à partir du verset affiché",
+  note_html: "<strong>À propos des notifications :</strong> les navigateurs iPhone (Safari) ne permettent pas aux applications web d'envoyer des notifications programmées localement ; cette version ne peut donc pas vous notifier à l'heure prévue. Elle affiche à la place le « verset du moment » calculé dès l'ouverture. Pour de vraies notifications programmées, utilisez l'application Android.",
+  data_title: "Données enregistrées sur l'appareil",
+  data_desc: "Les sourates et commentaires que vous ouvrez sont enregistrés automatiquement sur votre appareil pour fonctionner ensuite hors ligne.",
+  clear_data: "Effacer les données enregistrées", cleared_msg: "Données enregistrées effacées.", clear_err: "Une erreur est survenue pendant l'effacement.",
+  schedule_info: "Verset programmé actuel : Sourate {s} — Verset {a} • Verset suivant : {d}",
+  share_title: "Image de partage", share_btn: "Partager", download_img: "Télécharger l'image", close: "Fermer",
+  share_note: "Sur iPhone : vous pouvez aussi appuyer longuement sur l'image pour l'enregistrer dans Photos.",
+  share_fail: "Impossible de créer l'image. Réessayez une fois le commentaire chargé.", share_doc_title: "Commentaire d'un verset",
+  footer_text: "Ayah & Tafsir — texte du Coran de Tanzil (via quran-api) ; textes des commentaires du projet ouvert tafsir_api.",
+  translation_label: "Traduction des sens", no_translation: "Impossible de charger la traduction."
+},
+in: {
+  tab_ayah: "Ayat & Tafsir", tab_surahs: "Surah", tab_search: "Pencarian", tab_compare: "Bandingkan", tab_bookmarks: "Tersimpan", tab_settings: "Pengaturan",
+  now_chip: "⟲ Kembali ke ayat terjadwal", go: "Buka", tafsir_label: "Tafsir",
+  bookmark_save: "☆ Simpan Ayat", bookmark_saved: "★ Tersimpan",
+  share_image: "Bagikan sebagai gambar", compare_btn: "Bandingkan Tafsir",
+  prev: "Sebelumnya", random: "Ayat Acak", next: "Berikutnya",
+  surah_word: "Surah",
+  ayah_meta: "Ayat {a} dari {n} — nomor {g} dari {t} dalam Mushaf",
+  loading_quran: "Memuat teks Al-Qur'an…", loading_tafsir: "Memuat tafsir…", loading: "Memuat…",
+  quran_err: "Teks Al-Qur'an tidak dapat dimuat. Periksa koneksi internet Anda dan coba lagi.",
+  tafsir_err: "Tafsir tidak dapat dimuat. Periksa koneksi internet Anda (surah yang pernah dibuka tersimpan di perangkat dan bekerja offline).",
+  search_quran_err: "Teks Al-Qur'an untuk pencarian tidak dapat dimuat. Periksa koneksi internet Anda.",
+  no_tafsir: "Tidak ada tafsir untuk ayat ini dalam kitab ini.",
+  surah_filter_ph: "Cari berdasarkan nama surah…", search_ph: "Cari dalam teks Al-Qur'an…", search_btn: "Cari", searching: "Mencari…",
+  no_surah_match: "Tidak ada surah yang cocok.", ayahs_suffix: " ayat",
+  results_head: "Hasil: {n}", results_capped_suffix: " (maks 100 — persempit pencarian)", no_results: "Tidak ada hasil yang cocok.",
+  surah_ayah_row: "{s} — Ayat {a}", cmp_ayah_meta: "Ayat {a}",
+  cmp_pick_label: "Pilih tafsir untuk dibandingkan (pilihan Anda tersimpan)",
+  pick_one: "Pilih minimal satu tafsir untuk dibandingkan.", load_one_err: "Tafsir ini tidak dapat dimuat.",
+  bookmarks_empty: "Belum ada ayat tersimpan. Buka ayat mana pun dan ketuk 'Simpan Ayat'.", delete_btn: "Hapus",
+  settings_tafsir_title: "Tafsir Bawaan", settings_lang_title: "Bahasa Aplikasi",
+  schedule_title: "Jadwal \"Ayat Sekarang\"",
+  schedule_desc: "Pilih intervalnya; setiap kali dibuka, aplikasi akan menampilkan ayat yang jatuh tempo saat itu (ayat berurutan dari Mushaf sesuai jadwal).",
+  interval_label: "Seberapa sering ayat baru?",
+  intervals: ["Setiap menit", "Setiap 5 menit", "Setiap 10 menit", "Setiap 15 menit", "Setiap 30 menit", "Setiap jam", "Setiap 2 jam", "Setiap 3 jam", "Setiap 6 jam", "Setiap 12 jam", "Setiap 24 jam (harian)"],
+  anchor_here: "Mulai jadwal dari ayat yang tampil sekarang",
+  note_html: "<strong>Tentang notifikasi:</strong> Browser iPhone (Safari) tidak mengizinkan aplikasi web mengirim notifikasi terjadwal lokal, jadi versi ini tidak dapat memberi tahu Anda tepat waktu; sebagai gantinya, aplikasi menampilkan \"ayat sekarang\" hasil perhitungan jadwal segera saat dibuka. Untuk notifikasi terjadwal sungguhan, gunakan aplikasi Android.",
+  data_title: "Data tersimpan di perangkat",
+  data_desc: "Surah dan tafsir yang Anda buka tersimpan otomatis di perangkat Anda agar dapat digunakan secara offline nanti.",
+  clear_data: "Hapus data tersimpan", cleared_msg: "Data tersimpan telah dihapus.", clear_err: "Terjadi kesalahan saat menghapus.",
+  schedule_info: "Ayat terjadwal sekarang: Surah {s} — Ayat {a} • Ayat berikutnya: {d}",
+  share_title: "Gambar untuk Dibagikan", share_btn: "Bagikan", download_img: "Unduh gambar", close: "Tutup",
+  share_note: "Di iPhone: Anda juga dapat menekan lama gambar untuk menyimpannya ke Foto.",
+  share_fail: "Gambar tidak dapat dibuat. Coba lagi setelah tafsir dimuat.", share_doc_title: "Tafsir Ayat",
+  footer_text: "Ayah & Tafsir — teks Al-Qur'an dari Tanzil (melalui quran-api); teks tafsir dari proyek terbuka tafsir_api.",
+  translation_label: "Terjemahan Makna", no_translation: "Terjemahan tidak dapat dimuat."
+},
+tr: {
+  tab_ayah: "Ayet & Tefsir", tab_surahs: "Sureler", tab_search: "Ara", tab_compare: "Karşılaştır", tab_bookmarks: "Yer İmleri", tab_settings: "Ayarlar",
+  now_chip: "⟲ Zamanlanan ayete dön", go: "Git", tafsir_label: "Tefsir",
+  bookmark_save: "☆ Ayeti Kaydet", bookmark_saved: "★ Kaydedildi",
+  share_image: "Resim olarak paylaş", compare_btn: "Tefsirleri Karşılaştır",
+  prev: "Önceki", random: "Rastgele Ayet", next: "Sonraki",
+  surah_word: "Sure",
+  ayah_meta: "{n} ayetten {a}. ayet — Mushaf'ta {t} ayetten {g}.",
+  loading_quran: "Kur'an metni yükleniyor…", loading_tafsir: "Tefsir yükleniyor…", loading: "Yükleniyor…",
+  quran_err: "Kur'an metni yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.",
+  tafsir_err: "Tefsir yüklenemedi. İnternet bağlantınızı kontrol edin (daha önce açılan sureler cihazda kayıtlıdır ve çevrimdışı çalışır).",
+  search_quran_err: "Arama için Kur'an metni yüklenemedi. İnternet bağlantınızı kontrol edin.",
+  no_tafsir: "Bu kitapta bu ayet için tefsir bulunmuyor.",
+  surah_filter_ph: "Sure adına göre ara…", search_ph: "Kur'an metninde ara…", search_btn: "Ara", searching: "Aranıyor…",
+  no_surah_match: "Eşleşen sure yok.", ayahs_suffix: " ayet",
+  results_head: "Sonuç: {n}", results_capped_suffix: " (en fazla 100 — daha spesifik olun)", no_results: "Eşleşen sonuç yok.",
+  surah_ayah_row: "{s} — {a}. Ayet", cmp_ayah_meta: "{a}. Ayet",
+  cmp_pick_label: "Karşılaştırılacak tefsirleri seçin (seçimleriniz kaydedilir)",
+  pick_one: "Karşılaştırmak için en az bir tefsir seçin.", load_one_err: "Bu tefsir yüklenemedi.",
+  bookmarks_empty: "Henüz kaydedilmiş ayet yok. Herhangi bir ayeti açıp 'Ayeti Kaydet' düğmesine dokunun.", delete_btn: "Sil",
+  settings_tafsir_title: "Varsayılan Tefsir", settings_lang_title: "Uygulama Dili",
+  schedule_title: "\"Şimdiki Ayet\" programı",
+  schedule_desc: "Aralığı seçin; uygulama her açıldığında o anın ayetini gösterir (programa göre Mushaf'tan sıralı ayetler).",
+  interval_label: "Ne sıklıkla yeni ayet?",
+  intervals: ["Her dakika", "Her 5 dakikada", "Her 10 dakikada", "Her 15 dakikada", "Her 30 dakikada", "Her saat", "Her 2 saatte", "Her 3 saatte", "Her 6 saatte", "Her 12 saatte", "Her 24 saatte (günlük)"],
+  anchor_here: "Programı şu an gösterilen ayetten başlat",
+  note_html: "<strong>Bildirimler hakkında:</strong> iPhone tarayıcıları (Safari), web uygulamalarının yerel olarak zamanlanmış bildirim göndermesine izin vermez; bu sürüm bu yüzden zamanında bildirim gönderemez. Bunun yerine, uygulamayı açtığınızda programınıza göre hesaplanan \"şimdiki ayeti\" gösterir. Gerçek zamanlanmış bildirimler için Android uygulamasını kullanın.",
+  data_title: "Cihazda kayıtlı veriler",
+  data_desc: "Açtığınız sureler ve tefsirler cihazınıza otomatik kaydedilir, böylece daha sonra çevrimdışı da çalışır.",
+  clear_data: "Kayıtlı verileri temizle", cleared_msg: "Kayıtlı veriler temizlendi.", clear_err: "Temizlerken bir hata oluştu.",
+  schedule_info: "Şu anki zamanlanmış ayet: {s} Suresi — {a}. Ayet • Sonraki ayet: {d}",
+  share_title: "Paylaşım Resmi", share_btn: "Paylaş", download_img: "Resmi indir", close: "Kapat",
+  share_note: "iPhone'da: resmi Fotoğraflar'a kaydetmek için üzerine uzun da basabilirsiniz.",
+  share_fail: "Resim oluşturulamadı. Tefsir yüklendikten sonra tekrar deneyin.", share_doc_title: "Ayetin Tefsiri",
+  footer_text: "Ayet & Tefsir — Kur'an metni Tanzil'den (quran-api aracılığıyla); tefsir metinleri açık tafsir_api projesinden.",
+  translation_label: "Anlam Çevirisi", no_translation: "Çeviri yüklenemedi."
+}
+};
+function langCfg() { return LANGS.find(l => l.code === state.lang) || LANGS[0]; }
+function t(k) { const L = I18N[state.lang] || I18N.ar; return (k in L) ? L[k] : I18N.ar[k]; }
+
+/* ---- Meaning translations (same editions as the Android app) ---- */
+let transData = null, transLoadedFor = null, transLoadingP = null, transLoadingLang = null;
+async function loadTranslation(lang) {
+  const ed = TRANS_EDITIONS[lang];
+  if (!ed) return null;
+  if (transData && transLoadedFor === lang) return transData;
+  if (transLoadingP && transLoadingLang === lang) return transLoadingP;
+  const p = (async () => {
+    const data = await cachedFetchJSON("https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/" + ed.slug + ".min.json");
+    const arr = new Array(114);
+    for (let i = 0; i < 114; i++) arr[i] = new Array(SURAHS[i].count).fill("");
+    for (const v of data.quran) {
+      if (v.chapter >= 1 && v.chapter <= 114 && v.verse >= 1 && v.verse <= SURAHS[v.chapter - 1].count) {
+        arr[v.chapter - 1][v.verse - 1] = v.text;
+      }
+    }
+    transData = arr; transLoadedFor = lang;
+    return arr;
+  })();
+  transLoadingP = p; transLoadingLang = lang;
+  try { return await p; }
+  finally { if (transLoadingP === p) { transLoadingP = null; transLoadingLang = null; } }
+}
+function translationText(s, a) {
+  return (transData && transLoadedFor === state.lang) ? (transData[s - 1][a - 1] || "") : "";
+}
+async function renderTranslation(tok) {
+  const box = $("translationBox");
+  if (state.lang === "ar" || !TRANS_EDITIONS[state.lang]) { box.style.display = "none"; return; }
+  box.style.display = "";
+  $("translationName").textContent = t('translation_label') + " — " + TRANS_EDITIONS[state.lang].name;
+  if (!(transData && transLoadedFor === state.lang)) {
+    $("translationArea").innerHTML = '<div class="loading"><div class="spinner"></div>' + t('loading') + '</div>';
+    try { await loadTranslation(state.lang); } catch (e) {
+      if (tok !== renderToken) return;
+      $("translationArea").innerHTML = '<div class="empty-note">' + t('no_translation') + '</div>';
+      return;
+    }
+  }
+  if (tok !== renderToken) return;
+  const div = document.createElement("div");
+  div.className = "tafsir-body";
+  div.textContent = translationText(cur.s, cur.a);
+  div.dir = langCfg().dir;
+  $("translationArea").innerHTML = "";
+  $("translationArea").appendChild(div);
+}
+
+/* ---- Apply the chosen language to the whole UI ---- */
+function applyLang() {
+  const cfg = langCfg();
+  document.documentElement.lang = cfg.htmlLang;
+  document.documentElement.dir = cfg.dir;
+  document.querySelectorAll("#tabs button").forEach(b => { b.textContent = t('tab_' + b.dataset.view); });
+  $("nowChip").textContent = t('now_chip');
+  $("jumpBtn").textContent = t('go');
+  document.querySelector('label[for="tafsirSelect"]').textContent = t('tafsir_label');
+  $("shareBtn").textContent = t('share_image');
+  $("compareBtn").textContent = t('compare_btn');
+  $("prevBtn").textContent = t('prev');
+  $("randomBtn").textContent = t('random');
+  $("nextBtn").textContent = t('next');
+  $("bookmarkBtn").textContent = isBookmarked(cur.s, cur.a) ? t('bookmark_saved') : t('bookmark_save');
+  $("surahFilter").placeholder = t('surah_filter_ph');
+  $("searchInput").placeholder = t('search_ph');
+  $("searchBtn").textContent = t('search_btn');
+  $("searchingText").textContent = t('searching');
+  $("cmpPickLabel").textContent = t('cmp_pick_label');
+  $("setTafsirTitle").textContent = t('settings_tafsir_title');
+  $("setLangTitle").textContent = t('settings_lang_title');
+  $("schedTitle").textContent = t('schedule_title');
+  $("schedDesc").textContent = t('schedule_desc');
+  $("intervalLabel").textContent = t('interval_label');
+  const sel = $("setInterval");
+  const keepVal = sel.value || String(state.intervalMinutes);
+  sel.innerHTML = "";
+  t('intervals').forEach((label, i) => {
+    const o = document.createElement("option");
+    o.value = String(INTERVAL_VALUES[i]); o.textContent = label;
+    sel.appendChild(o);
+  });
+  sel.value = keepVal;
+  $("anchorHereBtn").textContent = t('anchor_here');
+  $("noteBox").innerHTML = t('note_html');
+  $("dataTitle").textContent = t('data_title');
+  $("dataDesc").textContent = t('data_desc');
+  $("clearDataBtn").textContent = t('clear_data');
+  $("shareTitle").textContent = t('share_title');
+  $("shareDoBtn").textContent = t('share_btn');
+  $("shareDlBtn").textContent = t('download_img');
+  $("shareCloseBtn").textContent = t('close');
+  $("shareNote").textContent = t('share_note');
+  $("footerText").textContent = t('footer_text');
+  const js = $("jumpSurah");
+  for (let i = 0; i < js.options.length; i++) {
+    js.options[i].textContent = (i + 1) + ". " + t('surah_word') + " " + SURAHS[i].name;
+  }
+  $("setLang").value = state.lang;
+  renderSurahList($("surahFilter").value.trim());
+  renderScheduleInfo();
+  renderAyah();
+}
+(function initLang() {
+  const sel = $("setLang");
+  for (const L of LANGS) {
+    const o = document.createElement("option");
+    o.value = L.code; o.textContent = L.name;
+    sel.appendChild(o);
+  }
+  sel.value = state.lang;
+  sel.addEventListener("change", () => { state.lang = sel.value; save(); applyLang(); });
+})();
+
+
+/* ================= Init ================= */
+(function init() {
+  const jumpSel = $("jumpSurah");
+  SURAHS.forEach((s, i) => {
+    const o = document.createElement("option");
+    o.value = i + 1; o.textContent = (i + 1) + ". سورة " + s.name;
+    jumpSel.appendChild(o);
+  });
+  fillTafsirSelect($("tafsirSelect"), state.slug);
+  fillTafsirSelect($("setTafsir"), state.slug);
+  $("setInterval").value = String(state.intervalMinutes);
+  renderSurahList("");
+  renderCompareChecks();
+  // Open on «آية الآن» (the scheduled ayah), per the schedule settings.
+  const loc = locate(scheduledIndex());
+  cur = { s: loc.s, a: loc.a };
+  renderAyah();
+  renderScheduleInfo();
+  applyLang();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
